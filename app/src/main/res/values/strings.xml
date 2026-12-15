@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TH Player</string>
+    <string name="about">About</string>
+    <string name="search_videos">Search videos…</string>
+    <string name="all">All</string>
+    <string name="folders">Folders</string>
+    <string name="recent">Recent</string>
+    <string name="no_videos">No videos found.\nAllow video permission, or open a file / stream URL from the menu.</string>
+    <string name="open_url">Open stream URL</string>
+    <string name="open_file">Open file</string>
+    <string name="sort">Sort</string>
+    <string name="refresh">Refresh</string>
+    <string name="telegram_channel">Telegram Channel</string>
+    <string name="github">GitHub</string>
+    <string name="version">Version 1.0.0</string>
+    <string name="about_text">TH Player is a free, open-source video player by Techhelperz.\n\n• Plays local videos and network streams (MP4, MKV, WebM, HLS and more)\n• Subtitles, audio tracks, playback speed and aspect ratio controls\n• Gesture controls for seek, volume and brightness\n• Picture-in-picture and background play\n• Resume playback, folders, search and sorting\n\nJoin our Telegram channel for apps, updates and tech tips in Malayalam.</string>
+</resources>
