@@ -19,12 +19,14 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="12dp"
-        android:background="@android:drawable/editbox_background"
+        android:background="@drawable/bg_search"
         android:hint="@string/search_videos"
         android:imeOptions="actionSearch"
         android:inputType="text"
         android:padding="12dp"
-        android:singleLine="true" />
+        android:singleLine="true"
+        android:textColor="#BDBDBD"
+        android:textColorHint="#757575" />
 
     <com.google.android.material.chip.ChipGroup
         android:id="@+id/chips"

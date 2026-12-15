@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.THPlayer" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#FF7A1A</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">#1E88E5</item>
+        <item name="colorSurface">#0E2238</item>
+        <item name="colorOnSurface">#FFFFFF</item>
+        <item name="android:windowBackground">#0A1626</item>
+        <item name="android:statusBarColor">#0B1D33</item>
+        <item name="android:navigationBarColor">#0B1D33</item>
+    </style>
+    <style name="Theme.THPlayer.Player" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#FF7A1A</item>
+        <item name="android:statusBarColor">#000000</item>
+        <item name="android:navigationBarColor">#000000</item>
+        <item name="android:windowBackground">#000000</item>
+    </style>
+</resources>

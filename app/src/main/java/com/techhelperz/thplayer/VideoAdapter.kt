@@ -20,6 +20,16 @@ class VideoAdapter(
 ) : RecyclerView.Adapter<VideoAdapter.Holder>() {
 
     private var items: List<VideoItem> = emptyList()
+    private var viewType: Int = AppSettings.VIEW_LIST
+
+    fun setViewType(type: Int) {
+        if (viewType != type) {
+            viewType = type
+            notifyDataSetChanged()
+        }
+    }
+
+    override fun getItemViewType(position: Int): Int = viewType
     private val prefs = context.getSharedPreferences("playback", Context.MODE_PRIVATE)
     private val executor = Executors.newFixedThreadPool(3)
     private val cache = LruCache<String, Bitmap>(64)
@@ -30,8 +40,13 @@ class VideoAdapter(
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
+        val layout = when (viewType) {
+            AppSettings.VIEW_GRID -> R.layout.item_video_grid
+            AppSettings.VIEW_SMALL_CARDS -> R.layout.item_video_small
+            else -> R.layout.item_video
+        }
         val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.item_video, parent, false)
+            .inflate(layout, parent, false)
         return Holder(view)
     }
 

@@ -18,6 +18,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.appbar.MaterialToolbar
@@ -53,6 +54,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        AppSettings.applyTheme(this)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
@@ -65,6 +67,12 @@ class MainActivity : AppCompatActivity() {
                 }
                 R.id.action_sort -> { showSortDialog(); true }
                 R.id.action_refresh -> { loadVideos(); true }
+                R.id.action_music -> {
+                    startActivity(Intent(this, MusicActivity::class.java)); true
+                }
+                R.id.action_settings -> {
+                    startActivity(Intent(this, SettingsActivity::class.java)); true
+                }
                 R.id.action_about -> {
                     startActivity(Intent(this, AboutActivity::class.java)); true
                 }
@@ -74,7 +82,6 @@ class MainActivity : AppCompatActivity() {
 
         emptyView = findViewById(R.id.empty)
         val list = findViewById<RecyclerView>(R.id.list)
-        list.layoutManager = LinearLayoutManager(this)
         adapter = VideoAdapter(this) { item, position ->
             if (item.isFolder) {
                 folderFilter = item.folder
@@ -86,6 +93,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
         list.adapter = adapter
+        applyViewType(list)
 
         findViewById<ChipGroup>(R.id.chips).setOnCheckedStateChangeListener { _, ids ->
             mode = when (ids.firstOrNull()) {
@@ -111,7 +119,20 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        if (::adapter.isInitialized && allVideos.isNotEmpty()) applyFilter()
+        if (::adapter.isInitialized) {
+            applyViewType(findViewById(R.id.list))
+            if (allVideos.isNotEmpty()) applyFilter()
+        }
+    }
+
+    private fun applyViewType(list: RecyclerView) {
+        val type = AppSettings.viewType(this)
+        adapter.setViewType(type)
+        list.layoutManager = when (type) {
+            AppSettings.VIEW_GRID -> GridLayoutManager(this, 2)
+            AppSettings.VIEW_SMALL_CARDS -> GridLayoutManager(this, 3)
+            else -> LinearLayoutManager(this)
+        }
     }
 
     private fun ensurePermissionAndLoad() {
