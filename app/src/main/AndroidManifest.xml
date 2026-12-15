@@ -64,6 +64,11 @@
             android:label="Music Player" />
 
         <activity
+            android:name=".MeActivity"
+            android:exported="false"
+            android:label="Me" />
+
+        <activity
             android:name=".AboutActivity"
             android:exported="false"
             android:label="@string/about" />

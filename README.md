@@ -25,6 +25,7 @@ Get the latest APK from the [Releases](../../releases) page, or from the **Actio
 - ⏰ Sleep timer
 - 🔁 Repeat (one / all) and shuffle playlist
 - ↩️ Resume playback from where you stopped, with progress in the video list
+- 📱 Bottom bar: Local, Music, Folder and Me, with MX-style folder icons
 - ⚙️ Settings with ☀️ Day mode / 🌙 Night mode / follow system
 - ▦ View types: list view, grid view and small cards view
 - 🎵 Built-in music player with search, shuffle and repeat

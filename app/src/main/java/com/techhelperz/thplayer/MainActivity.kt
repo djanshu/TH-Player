@@ -22,6 +22,7 @@ import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.appbar.MaterialToolbar
+import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.chip.ChipGroup
 
 class MainActivity : AppCompatActivity() {
@@ -113,6 +114,31 @@ class MainActivity : AppCompatActivity() {
             override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
             override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
         })
+
+        val bottomNav = findViewById<BottomNavigationView>(R.id.bottomNav)
+        bottomNav.selectedItemId = R.id.nav_local
+        bottomNav.setOnItemSelectedListener { item ->
+            when (item.itemId) {
+                R.id.nav_local -> {
+                    folderFilter = null
+                    findViewById<ChipGroup>(R.id.chips).check(R.id.chipAll)
+                    true
+                }
+                R.id.nav_folder -> {
+                    findViewById<ChipGroup>(R.id.chips).check(R.id.chipFolders)
+                    true
+                }
+                R.id.nav_music -> {
+                    startActivity(Intent(this, MusicActivity::class.java))
+                    false
+                }
+                R.id.nav_me -> {
+                    startActivity(Intent(this, MeActivity::class.java))
+                    false
+                }
+                else -> false
+            }
+        }
 
         ensurePermissionAndLoad()
     }

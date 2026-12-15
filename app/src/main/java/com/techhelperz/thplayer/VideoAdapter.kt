@@ -59,7 +59,7 @@ class VideoAdapter(
             holder.duration.visibility = View.GONE
             holder.progress.visibility = View.GONE
             holder.meta.text = "${item.folderCount} videos"
-            holder.thumb.setImageResource(android.R.drawable.ic_menu_gallery)
+            holder.thumb.setImageResource(R.drawable.ic_folder)
         } else {
             holder.duration.visibility = View.VISIBLE
             holder.duration.text = Format.duration(item.durationMs)
