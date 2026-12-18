@@ -54,6 +54,7 @@ class PlayerActivity : AppCompatActivity() {
     private var uiVisible = true
     private var aspectIndex = 0
     private var backgroundPlay = false
+    private var isLive = false
     private var sleepHandler = Handler(Looper.getMainLooper())
     private var sleepRunnable: Runnable? = null
     private val indicatorHandler = Handler(Looper.getMainLooper())
@@ -98,7 +99,8 @@ class PlayerActivity : AppCompatActivity() {
 
         player = ExoPlayer.Builder(this).build()
         playerView.player = player
-        player.setWakeMode(C.WAKE_MODE_LOCAL)
+        isLive = intent.getBooleanExtra(EXTRA_LIVE, false)
+        player.setWakeMode(if (isLive) C.WAKE_MODE_NETWORK else C.WAKE_MODE_LOCAL)
         player.repeatMode = Player.REPEAT_MODE_OFF
 
         val mediaItems = uris.mapIndexed { index, uri ->
@@ -115,7 +117,7 @@ class PlayerActivity : AppCompatActivity() {
         player.setMediaItems(mediaItems, startIndex, 0L)
         player.prepare()
 
-        val savedPos = savedPosition(uris[startIndex])
+        val savedPos = if (isLive) 0L else savedPosition(uris[startIndex])
         if (savedPos > 5000) {
             player.seekTo(startIndex, savedPos)
             showIndicator("Resumed at ${Format.duration(savedPos)}")
@@ -533,7 +535,7 @@ class PlayerActivity : AppCompatActivity() {
     }
 
     private fun savePosition() {
-        if (!::player.isInitialized) return
+        if (!::player.isInitialized || isLive) return
         val uri = uris.getOrNull(player.currentMediaItemIndex) ?: return
         val position = player.currentPosition
         val duration = player.duration
@@ -584,5 +586,6 @@ class PlayerActivity : AppCompatActivity() {
         const val EXTRA_URIS = "extra_uris"
         const val EXTRA_TITLES = "extra_titles"
         const val EXTRA_INDEX = "extra_index"
+        const val EXTRA_LIVE = "extra_live"
     }
 }

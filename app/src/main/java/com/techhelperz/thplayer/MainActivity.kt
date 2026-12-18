@@ -132,6 +132,10 @@ class MainActivity : AppCompatActivity() {
                     startActivity(Intent(this, MusicActivity::class.java))
                     false
                 }
+                R.id.nav_live -> {
+                    startActivity(Intent(this, LiveActivity::class.java))
+                    false
+                }
                 R.id.nav_me -> {
                     startActivity(Intent(this, MeActivity::class.java))
                     false

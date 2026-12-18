@@ -25,13 +25,26 @@ Get the latest APK from the [Releases](../../releases) page, or from the **Actio
 - ⏰ Sleep timer
 - 🔁 Repeat (one / all) and shuffle playlist
 - ↩️ Resume playback from where you stopped, with progress in the video list
-- 📱 Bottom bar: Local, Music, Folder and Me, with MX-style folder icons
+- 📱 Bottom bar: Local, Music, Live, Folder and Me, with MX-style folder icons
+- 📺 **Live TV** — free, official live channels (incl. Asianet News Malayalam), with search and categories; the channel list updates online from the Techhelperz helperzplaylist, with a built-in fallback list
+- 📻 **Radio** — Malayalam Akashvani (All India Radio / Prasar Bharati) stations incl. FM Rainbow Kochi, with play/pause and next/previous
 - ⚙️ Settings with ☀️ Day mode / 🌙 Night mode / follow system
 - ▦ View types: list view, grid view and small cards view
 - 🎵 Built-in music player with search, shuffle and repeat
 - 🔍 Black search box with grey text
 - 🌙 Dark, clean interface with Techhelperz colours
 - ℹ️ About screen with Telegram channel link
+
+## Changelog
+
+### v1.3.0
+- Added **Live** tab: Live TV + Radio in one screen with search and category filters
+- Live TV plays free official HLS channels in the built-in player (channel list fetched from helperzplaylist at runtime, built-in fallback included)
+- Radio plays Malayalam Akashvani (All India Radio) stations with an in-app player bar
+- Live streams no longer save/resume playback position
+
+### v1.2.0
+- Bottom bar (Local | Music | Folder | Me), MX-style folder icons, top-spacing fix
 
 ## Build
 

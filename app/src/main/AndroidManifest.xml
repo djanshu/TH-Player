@@ -64,6 +64,11 @@
             android:label="Music Player" />
 
         <activity
+            android:name=".LiveActivity"
+            android:exported="false"
+            android:label="Live TV + Radio" />
+
+        <activity
             android:name=".MeActivity"
             android:exported="false"
             android:label="Me" />

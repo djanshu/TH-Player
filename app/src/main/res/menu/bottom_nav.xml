@@ -9,6 +9,10 @@
         android:icon="@drawable/ic_music"
         android:title="Music" />
     <item
+        android:id="@+id/nav_live"
+        android:icon="@drawable/ic_live"
+        android:title="Live" />
+    <item
         android:id="@+id/nav_folder"
         android:icon="@drawable/ic_folder"
         android:title="Folder" />

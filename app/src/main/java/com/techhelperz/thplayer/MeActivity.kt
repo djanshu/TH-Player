@@ -22,6 +22,9 @@ class MeActivity : AppCompatActivity() {
         findViewById<Button>(R.id.musicButton).setOnClickListener {
             startActivity(Intent(this, MusicActivity::class.java))
         }
+        findViewById<Button>(R.id.liveButton).setOnClickListener {
+            startActivity(Intent(this, LiveActivity::class.java))
+        }
         findViewById<Button>(R.id.telegramButton).setOnClickListener {
             openUrl("https://t.me/techmalayalamz")
         }
